@@ -1,0 +1,37 @@
+{
+  "name": "@low-code/editor-materials",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./registry": "./registry.ts",
+    "./setters": "./setters/index.ts",
+    "./canvas": "./canvas/freeCanvasContext.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --root ../.. packages/editor-materials/__tests__"
+  },
+  "dependencies": {
+    "@ant-design/icons": "5.6.1",
+    "@low-code/core": "workspace:*",
+    "@low-code/editor-engine": "workspace:*",
+    "@low-code/materials": "workspace:*",
+    "antd": "5.29.3"
+  },
+  "peerDependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.5",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "typescript": "5.9.3",
+    "vitest": "4.1.11"
+  }
+}

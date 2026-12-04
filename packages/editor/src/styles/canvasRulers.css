@@ -1,0 +1,145 @@
+.canvas-rulers {
+  position: absolute;
+  z-index: 10;
+  inset: 0;
+  overflow: hidden;
+  outline: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.canvas-rulers__ruler {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  background: #f8fafc;
+  color: #64748b;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.canvas-rulers__ruler--horizontal {
+  top: 0;
+  left: 24px;
+  border-bottom: 1px solid #dbe2ea;
+  cursor: row-resize;
+}
+
+.canvas-rulers__ruler--vertical {
+  top: 24px;
+  left: 0;
+  border-right: 1px solid #dbe2ea;
+  cursor: col-resize;
+}
+
+.canvas-rulers__ruler line {
+  stroke: #94a3b8;
+  stroke-width: 1;
+}
+
+.canvas-rulers__ruler text {
+  fill: #64748b;
+  font: 9px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.canvas-rulers__corner {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  color: #64748b;
+  font-size: 9px;
+  background: #f1f5f9;
+  border: 0;
+  border-right: 1px solid #dbe2ea;
+  border-bottom: 1px solid #dbe2ea;
+  cursor: help;
+  pointer-events: auto;
+}
+
+.canvas-rulers__guides {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(24px 0 0 24px);
+  pointer-events: none;
+}
+
+.canvas-rulers__guide {
+  position: absolute;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.canvas-rulers__guide::before {
+  position: absolute;
+  background: #06b6d4;
+  content: "";
+}
+
+.canvas-rulers__guide--horizontal {
+  cursor: row-resize;
+}
+
+.canvas-rulers__guide--horizontal::before {
+  top: 5px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.canvas-rulers__guide--vertical {
+  cursor: col-resize;
+}
+
+.canvas-rulers__guide--vertical::before {
+  top: 0;
+  left: 5px;
+  width: 1px;
+  height: 100%;
+}
+
+.canvas-rulers__guide[aria-pressed="true"]::before,
+.canvas-rulers__guide:focus-visible::before {
+  background: #2563eb;
+  box-shadow: 0 0 0 1px rgb(37 99 235 / 15%);
+}
+
+.canvas-rulers__position {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  padding: 2px 5px;
+  color: #fff;
+  font: 10px ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: nowrap;
+  background: #2563eb;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+.canvas-rulers__gesture-mask {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.canvas-drag-guides { position: absolute; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+.canvas-drag-guides svg { display: block; }
+.canvas-drag-guides line { stroke: #f43f5e; stroke-width: 1; stroke-dasharray: 4 3; }
+.canvas-drag-guides__range { fill: #f43f5e; fill-opacity: .3; }
+.canvas-drag-guides__label { position: absolute; padding: 2px 4px; border-radius: 2px; color: #fff; background: #e11d48; font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }
+.canvas-drag-guides__label--x { top: 1px; }
+.canvas-drag-guides__label--y { left: 1px; writing-mode: vertical-rl; }
